@@ -1,0 +1,113 @@
+# A small made-up firm for the test suite: a studio that proposes workshops. Deliberately unlike the demo firm, so
+# the tests show that nothing in the app depends on one firm's item types, parts or wording.
+
+[firm]
+name = "Testwell Studio"
+about = "a made-up training studio"
+
+[subject]
+label = "Workshop"
+plural = "Workshops"
+title_label = "Workshop title"
+summary_label = "Brief"
+summary_hint = "what the client wants to learn"
+
+[[subject.field]]
+key = "audience"
+label = "Audience"
+
+[[subject.field]]
+key = "requested"
+label = "Requested tools"
+hint = "always included, listed first"
+
+[[subject.field]]
+key = "notes"
+label = "Call notes"
+rows = 3
+prompt = "Notes from the intake call (use for the goals):"
+
+[proposal]
+client_label = "Client"
+
+[[proposal.field]]
+key = "reference"
+label = "Reference #"
+
+[[proposal.field]]
+key = "contact"
+label = "Contact"
+private = true
+
+[highlights]
+label = "Goals"
+target = 3
+opener = "Hands-on from the first hour"
+description = 'bullets after the fixed opener: "#L<n>" picks a past bullet, or new text'
+
+[[item]]
+key = "topic"
+label = "Topics"
+singular = "topic"
+plural = "topics"
+description = 'ordered; "#id" or new text'
+searchable = true
+mode = "catalog_first"
+target = 4
+pool_size = 20
+staples = 3
+near_dupes = "unordered"
+
+[[item]]
+key = "tool"
+label = "Tools"
+singular = "tool"
+plural = "tools"
+description = 'ordered; "#id" or new name'
+searchable = true
+mode = "peers"
+target = 3
+pool_size = 20
+pinned_from = "requested"
+
+[[item]]
+key = "takeaway"
+label = "Takeaways"
+singular = "takeaway"
+plural = "takeaways"
+description = 'ordered; "#id" or new text'
+target = 3
+pool_size = 20
+near_dupes = "ordered"
+
+[[item]]
+key = "followup"
+label = "Follow-ups"
+singular = "follow-up"
+plural = "follow-ups"
+description = 'ordered; "#id" only'
+searchable = true
+target = 2
+pool_size = 10
+new_items = false
+
+[[part]]
+kind = "session"
+label = "Workshop session"
+sections = ["topic", "tool", "takeaway"]
+priced = true
+fixed = ["Slides and exercises", "Recording"]
+fixed_label = "Always included"
+
+[[part]]
+kind = "coaching"
+label = "Follow-up coaching"
+sections = ["followup"]
+note = "Coaching is quoted separately."
+
+[parts]
+label = "Parts"
+default = ["session"]
+
+[history]
+recent_from = 2024

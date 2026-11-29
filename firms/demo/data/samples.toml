@@ -1,0 +1,46 @@
+# Sample briefs: new (invented) solicitations that the live pipeline drafts once at setup. They are not past bids:
+# the owners, towns and RFP numbers below appear nowhere in data/history_src.toml.
+# Every visitor gets an editable copy of each finished sample, so the demo shows results before anyone spends a draft.
+# [starter] pre-fills the home page form (never drafted at setup): a visitor can click Draft without typing anything.
+# `summary` is the scope summary as pasted from the RFP; `specified` lists the basis-of-design manufacturers;
+# `evaluation` is the RFP's evaluation criteria.
+
+[starter]
+title = "Rooftop unit replacement, Fernhollow Elementary School"
+client = "Tannerby Unified School District"
+solicitation = "RFP 2027-014"
+facility = "Fernhollow Elementary School, single-story classroom building with multipurpose room"
+parts = ["approach", "qualifications"]
+summary = "The District seeks proposals to replace 18 gas/electric packaged rooftop units, 4 to 20 tons and 142 tons in total, serving 26 classrooms, the library, the administration wing and the multipurpose room of a 61,000 square foot elementary school built in 1994. Existing units use R-22 and are past their service life. New units shall have economizers with fault detection, MERV 13 filtration and BACnet interfaces to the District's Niagara system. All work, including crane lifts, shall occur between June 14 and August 6, 2027. The roof was replaced in 2021 and remains under warranty; curb adapters are preferred over new curbs."
+specified = "Trane, Carrier, Daikin"
+evaluation = "Price 40%, schedule and summer work plan 25%, past performance on occupied schools 20%, safety record 15%."
+
+[[sample]]
+title = "Central plant chiller replacement, Wrenfield Memorial Hospital"
+client = "Wrenfield Health System"
+solicitation = "RFP WHS-27-0312"
+facility = "Wrenfield Memorial Hospital, 265-bed acute care hospital, basement central plant"
+parts = ["approach", "qualifications"]
+summary = "Replace three 500-ton water-cooled centrifugal chillers installed in 1998 with three new variable-speed chillers of equal capacity, along with chilled and condenser water pumps, plant controls and a refrigerant monitoring system, in the basement central plant of a 265-bed acute care hospital. The plant serves surgery, imaging, the emergency department and all patient floors and cannot be shut down: at least 1,000 tons must be available at all times, with a temporary chiller connection in place before the first chiller is removed. Chillers must be rigged through a 9-foot by 10-foot areaway. Work is subject to the hospital's infection-control and interim life safety requirements."
+specified = "Trane, York, Carrier"
+evaluation = "Technical approach and phasing plan 35%, price 30%, experience on operating hospital central plants 25%, safety record 10%. Shortlisted firms will be interviewed."
+
+[[sample]]
+title = "Building controls migration, City Hall and Central Library"
+client = "City of Marrenport"
+solicitation = "RFP 27-PW-008"
+facility = "Marrenport City Hall (68,000 square feet) and Central Library (45,000 square feet)"
+parts = ["approach", "qualifications", "service"]
+summary = "The City requests proposals to replace the building automation systems in City Hall and the Central Library, about 1,450 points in total. City Hall has a 2004 proprietary system controlling two air handlers, 96 VAV boxes, a boiler plant and a 180-ton chiller; the library has pneumatic controls on four air handlers and perimeter fin-tube heat. The new system shall be open-protocol BACnet with a single web-based front end and licenses in the City's name. Both buildings remain open to the public during the work. The proposal shall include a three-year preventive maintenance and support plan covering the controls and the connected mechanical equipment."
+specified = "Tridium Niagara 4, Distech Controls"
+evaluation = "Qualifications and similar municipal projects 30%, technical approach 30%, price 25%, maintenance plan 15%."
+
+[[sample]]
+title = "Laboratory exhaust and ventilation upgrade, Hartsell Science Center"
+client = "Norvale University"
+solicitation = "RFP NU-FP-2027-021"
+facility = "Hartsell Science Center, five-story chemistry and biology building"
+parts = ["approach", "qualifications"]
+summary = "Upgrade laboratory ventilation in a five-story, 104,000 square foot chemistry and biology building constructed in 1987. Scope includes converting 62 constant-volume fume hoods and 41 laboratories to variable air volume with venturi air valves, replacing six roof exhaust fans with a manifolded high-plume system with N+1 redundancy, adding runaround heat recovery, and integrating lab controls with the campus Siemens system. All hoods must be tested to ASHRAE 110 after conversion. Teaching labs are available only from May 17 to August 13, 2027; research labs stay occupied and are limited to scheduled weekend outages approved by the lab safety office."
+specified = "Phoenix Controls, Greenheck, Siemens"
+evaluation = "Technical approach and outage plan 35%, laboratory ventilation experience 30%, price 25%, schedule 10%."

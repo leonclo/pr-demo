@@ -1,0 +1,24 @@
+# The test firm's catalog: ranked lists per category. "Pair exercises" is filed under four categories (a staple).
+
+[data]
+topic = ["Reading a chart", "Asking a question of data", "Spreadsheet hygiene", "Pair exercises"]
+tool = ["Spreadsheets", "SQL", "Notebooks"]
+followup = ["Office hours", "Review of a real dataset"]
+
+[writing]
+topic = ["Plain language", "Editing your own draft", "Pair exercises"]
+tool = ["Style sheet", "Shared documents"]
+followup = ["Office hours", "Review of a real draft"]
+
+[leadership]
+topic = ["Giving feedback", "Running a meeting", "Pair exercises"]
+tool = ["Shared documents"]
+followup = ["Office hours"]
+
+[design]
+topic = ["Sketching an idea", "Critique without bruises", "Pair exercises"]
+tool = ["Whiteboard", "Shared documents"]
+
+[ops]
+topic = ["Writing a runbook"]
+tool = ["Checklists"]

@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv
+.git
+.claude
+tests
+tmp
+**/__pycache__
+web/node_modules
+web/dist
+app/static

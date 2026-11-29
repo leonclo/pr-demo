@@ -1,0 +1,47 @@
+name: proposals
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: proposals
+      POSTGRES_PASSWORD: proposals
+      POSTGRES_DB: proposals
+    ports:
+      - "5433:5432"   # 5433 on the host to avoid clashing with a local Postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U proposals"]
+      interval: 2s
+      retries: 30
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.0
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrantdata:/qdrant/storage
+
+  # The app in a container (optional locally: `docker compose --profile app up --build`).
+  app:
+    profiles: ["app"]
+    build:
+      context: .
+    env_file: .env  # HF_TOKEN is read at runtime by ensure-models (the first start downloads the models)
+    environment:
+      DATABASE_URL: postgresql+psycopg://proposals:proposals@postgres:5432/proposals
+      QDRANT_URL: http://qdrant:6333
+      APP_ENV: dev  # the image defaults to production (sign-in required)
+    volumes:
+      - models:/models
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_started}
+
+volumes:
+  pgdata:
+  qdrantdata:
+  models:

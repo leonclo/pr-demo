@@ -1,0 +1,24 @@
+# Claude prices in dollars per million tokens, for the spend figures on the admin page (app/admin.py).
+#
+# Anthropic has no API that returns prices, so this file is the price list: update it when prices change or when
+# ANTHROPIC_MODEL is set to a model not listed here (https://claude.com/pricing). The app logs the tokens of every
+# call; dollars are worked out from those tokens with the prices below, so a correction here also corrects the past
+# months shown. A model without an entry shows as "no price" on the admin page. The Claude Console remains the
+# bill; these figures are the app's own estimate of it.
+#
+# `cache_read` is optional (the app doesn't use prompt caching today); without it cached tokens count as input.
+# The models listed here are also the ones the admin page offers for drafting.
+
+["claude-sonnet-5-5"]
+input = 2.00
+output = 10.00
+cache_read = 0.10
+
+["claude-haiku-5-5"]   # prompts up to 100K tokens, which the app's all are ($0.50 / $2.50 beyond)
+input = 0.10
+output = 0.50
+
+["claude-opus-5-5"]
+input = 4.00
+output = 20.00
+cache_read = 0.20

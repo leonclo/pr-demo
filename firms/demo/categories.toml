@@ -1,0 +1,56 @@
+# The made-up firm's categories (Aldervane Mechanical, invented for the demo): facility sectors first, then system types.
+# One table per category: `name` is the name shown in the app.
+
+[k12-schools]
+name = "K-12 Schools"
+
+[higher-education]
+name = "Higher Education"
+
+[healthcare]
+name = "Healthcare"
+
+[municipal-buildings]
+name = "Municipal Buildings"
+
+[public-safety]
+name = "Public Safety"
+
+[office-buildings]
+name = "Office Buildings"
+
+[retail]
+name = "Retail"
+
+[multifamily-housing]
+name = "Multifamily Housing"
+
+[industrial]
+name = "Industrial & Manufacturing"
+
+[data-centers]
+name = "Data Centers"
+
+[hospitality]
+name = "Hospitality"
+
+[laboratories]
+name = "Laboratories"
+
+[rooftop-units]
+name = "Rooftop Units"
+
+[central-plant]
+name = "Central Plant (Chillers & Boilers)"
+
+[building-controls]
+name = "Building Controls"
+
+[vrf-heat-pumps]
+name = "VRF & Heat Pumps"
+
+[ventilation-iaq]
+name = "Ventilation & Indoor Air Quality"
+
+[service-agreements]
+name = "Service Agreements"

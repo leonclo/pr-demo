@@ -1,0 +1,17 @@
+# The test firm's sample briefs: flat tables; any key that is a subject or header field of the profile is one.
+
+[starter]
+title = "Dashboards for store managers"
+client = "Fennel Grocers"
+parts = ["session", "coaching"]
+summary = "Store managers get a weekly dashboard and mostly ignore it. They should be able to read it and act on it."
+audience = "30 store managers"
+requested = "Spreadsheets"
+reference = "W-200"
+
+[[sample]]
+title = "Reports for nurses"
+client = "Gable Hospital"
+parts = ["session"]
+summary = "Charge nurses should read the staffing report."
+audience = "charge nurses"

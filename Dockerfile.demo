@@ -1,0 +1,41 @@
+# syntax=docker/dockerfile:1
+# The public demo's image (DEMO.md): the same as Dockerfile, started in demo mode on the made-up demo firm, with its
+# own prefix for the search index's collections. A host that builds from a named Dockerfile points here
+# (Railway: RAILWAY_DOCKERFILE_PATH=Dockerfile.demo).
+
+FROM node:24-slim AS web
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci
+COPY web/ ./
+RUN npm run build -- --outDir /static
+
+FROM python:3.13-slim AS build
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PATH=/venv/bin:$PATH
+RUN python -m venv /venv
+COPY requirements.txt .
+RUN pip install --index-url https://download.pytorch.org/whl/cpu "$(grep -E '^torch==' requirements.txt)" \
+ && pip install -r requirements.txt
+RUN SP=/venv/lib/python3.13/site-packages \
+ && rm -rf $SP/torch/include $SP/torch/share $SP/torch/test $SP/torch/testing/_internal/opinfo \
+ && for p in numpy scipy sklearn sympy networkx pandas; do \
+      [ -d $SP/$p ] && find $SP/$p -depth -type d -name tests -exec rm -rf {} + ; done; true
+
+FROM python:3.13-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH=/venv/bin:$PATH \
+    HF_HOME=/models/hf FASTEMBED_CACHE_PATH=/models/fastembed \
+    APP_ENV=production PORT=8000 DEMO_MODE=true FIRM_DIR=firms/demo QDRANT_PREFIX=demo_
+WORKDIR /srv
+COPY --from=build /venv /venv
+RUN mkdir -p /models
+COPY alembic.ini pyproject.toml ./
+COPY alembic ./alembic
+COPY firms/demo ./firms/demo
+COPY app ./app
+COPY --from=web /static ./app/static
+
+EXPOSE 8000
+# Every start: models into the /models volume if missing; `setup` migrates the database and loads and indexes the
+# demo firm's data if its files changed (in demo mode a database left by an earlier, incompatible schema is
+# rebuilt); then the server starts and, with the models warm, drafts the sample briefs if there are none.
+CMD ["sh", "-c", "python -m app.cli ensure-models && HF_HUB_OFFLINE=1 python -m app.cli setup && HF_HUB_OFFLINE=1 exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips='*'"]

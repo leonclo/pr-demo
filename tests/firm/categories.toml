@@ -1,0 +1,16 @@
+# The test firm's categories.
+
+[data]
+name = "Data & Analytics"
+
+[writing]
+name = "Writing"
+
+[leadership]
+name = "Leadership"
+
+[design]
+name = "Design"
+
+[ops]
+name = "Operations"

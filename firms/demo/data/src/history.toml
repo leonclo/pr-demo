@@ -1,0 +1,967 @@
+# Aldervane Mechanical's past bids: invented projects for invented owners in invented towns. Each bid lists only what
+# is specific to it (its win themes, plus a few scope, equipment, clarification, reference, credential or task items);
+# build.py fills the rest of each bid from its categories' lists in catalog.toml, the way estimators lift most of a
+# bid from their standard lists, and writes ../history.jsonl. `categories`: the first is the main one. `parts`: which proposal parts the bid had
+# (approach = scope, equipment, clarification; qualifications = reference, credential; service = task).
+# Real names appear only as equipment manufacturers, product lines, credentials and standards.
+
+# ---- K-12 schools ----
+
+[[bid]]
+title = "Rooftop unit replacement, Harlow Middle School"
+client = "Harlow Unified School District"
+facility = "Harlow Middle School, two-story classroom building and gymnasium"
+year = 2024
+categories = ["k12-schools", "rooftop-units"]
+parts = ["approach", "qualifications"]
+summary = "Replace 14 gas/electric packaged rooftop units, 5 to 25 tons, serving classrooms, the gymnasium and the cafeteria of a 96,000 square foot middle school. Work must fall between the last day of school in June and the mid-August teacher return, with new units tied into the district's existing Niagara front end."
+highlights = ["all fourteen units set in one crane weekend in June", "two weeks of float before teachers return in August"]
+scope = ["Replace gymnasium units with single-zone VAV models"]
+clarification = ["Gymnasium floor protection by district"]
+reference = ["Harlow USD on-call HVAC service contract (2022)"]
+
+[[bid]]
+title = "Boiler plant replacement, Harlow High School"
+client = "Harlow Unified School District"
+facility = "Harlow High School boiler room"
+year = 2023
+categories = ["k12-schools", "central-plant"]
+parts = ["approach", "qualifications"]
+summary = "Replace two 1970s cast-iron sectional boilers with three 2,000 MBH condensing boilers, new primary-secondary pumping and venting at a 210,000 square foot high school. Heating must be back in service before October 15; the boiler room has a single 6-foot access door."
+highlights = ["boilers sized to pass the existing six-foot door", "heat back on three weeks ahead of the October deadline"]
+scope = ["Line existing masonry chimney for condensing boiler venting"]
+equipment = ["Grundfos Magna3 variable-speed pumps"]
+clarification = ["Excludes replacement of existing classroom radiators and piping"]
+
+[[bid]]
+title = "District-wide controls upgrade, Phase 1"
+client = "Harlow Unified School District"
+facility = "Four elementary schools and the district operations center"
+year = 2025
+categories = ["k12-schools", "building-controls"]
+parts = ["approach", "qualifications", "service"]
+summary = "Replace pneumatic and first-generation DDC controls at four elementary schools, about 1,150 points, with open BACnet controllers reporting to a single district front end. Schools are occupied during the school year, so classroom work is limited to summer break and after 3:30 p.m."
+highlights = ["one district front end replacing four separate systems", "classroom work after 3:30 p.m. so no instruction time is lost"]
+scope = ["Stand up the district Niagara server at the operations center"]
+task = ["Monthly remote check of alarms and overrides at all four schools"]
+
+[[bid]]
+title = "Gymnasium and locker room ventilation, Wexmoor Central High School"
+client = "Wexmoor County Schools"
+facility = "Wexmoor Central High School gymnasium wing"
+year = 2022
+categories = ["k12-schools", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Add mechanical ventilation and cooling to a 14,000 square foot gymnasium and two locker rooms that currently rely on exhaust fans and operable windows. Scope includes two 20-ton rooftop air handlers with energy recovery, new exposed spiral duct and locker room exhaust at 2,400 CFM."
+highlights = ["exposed spiral duct hung from lifts, no scaffolding on the gym floor", "CO2-based ventilation that backs off when the gym is empty"]
+scope = ["Hang exposed spiral ductwork above the gymnasium floor"]
+equipment = ["Daikin Rebel Applied rooftop air handlers"]
+
+[[bid]]
+title = "Classroom unit ventilator replacement, Pennick Elementary School"
+client = "Dunmere Public Schools"
+facility = "Pennick Elementary School, single-story 1962 classroom building"
+year = 2024
+categories = ["k12-schools", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Replace 28 classroom unit ventilators and two corridor fan coil units at a 1962 single-story elementary school of 54,000 square feet. New units connect to the existing two-pipe hot water loop and must meet current ASHRAE 62.1 outdoor air rates and a 35 dBA classroom noise limit."
+highlights = ["quiet units that meet the 35 dBA classroom noise limit", "four classrooms a day, so the building is done in two weeks"]
+scope = ["Enlarge wall louver openings for higher outdoor air rates"]
+clarification = ["Excludes masonry repair beyond the new louver openings"]
+
+[[bid]]
+title = "VRF conversion, Dunmere Early Learning Center"
+client = "Dunmere Public Schools"
+facility = "Dunmere Early Learning Center"
+year = 2025
+categories = ["k12-schools", "vrf-heat-pumps"]
+parts = ["approach", "qualifications"]
+summary = "Convert a 22,000 square foot early learning center from window air conditioners and electric baseboard to a 48-ton heat-recovery VRF system with a dedicated outdoor air unit. Twelve classrooms, a multipurpose room and offices; ceiling space is limited to 14 in. above the corridors."
+highlights = ["low-profile ducted units that fit the 14 in. corridor ceiling", "all-electric system that qualifies for the utility heat pump incentive"]
+scope = ["Remove window air conditioners and infill openings with insulated panels"]
+equipment = ["Mitsubishi Electric low-profile ducted indoor units"]
+clarification = ["Excludes window replacement and glazing"]
+
+[[bid]]
+title = "District HVAC preventive maintenance agreement"
+client = "Wexmoor County Schools"
+facility = "Eleven schools and three support buildings"
+year = 2023
+categories = ["k12-schools", "service-agreements"]
+parts = ["qualifications", "service"]
+summary = "Three-year preventive maintenance agreement covering 11 schools and three support buildings: 164 rooftop units, 9 boilers, 2 air-cooled chillers and about 300 classroom unit ventilators. Includes four scheduled visits a year, emergency response and an annual equipment condition report for the capital plan."
+highlights = ["summer inspections finished before staff return in August", "condition scores that feed the district's five-year capital plan"]
+credential = ["Dedicated school service team of six technicians"]
+task = ["Annual capital plan update ranked by equipment condition"]
+
+[[bid]]
+title = "Kitchen exhaust and makeup air, Harlow High School cafeteria"
+client = "Harlow Unified School District"
+facility = "Harlow High School cafeteria kitchen"
+year = 2021
+categories = ["k12-schools", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Replace two kitchen exhaust hoods, exhaust fans and a failed makeup air unit serving the cafeteria kitchen of a 210,000 square foot high school. New 6,000 CFM gas-fired makeup air unit, welded grease duct to the roof and hood controls with temperature-based fan speed."
+highlights = ["kitchen back in service before fall sports meals start", "variable-speed hood controls that cut exhaust when cooking stops"]
+scope = ["Furnish and install welded grease duct with access doors"]
+equipment = ["Melink Intelli-Hood kitchen ventilation controls"]
+clarification = ["Excludes kitchen equipment disconnect and reconnect"]
+
+[[bid]]
+title = "Rooftop unit replacement, Larch Hill and Brookfield Elementary Schools"
+client = "Wexmoor County Schools"
+facility = "Larch Hill Elementary School and Brookfield Elementary School"
+year = 2026
+categories = ["k12-schools", "rooftop-units"]
+parts = ["approach", "qualifications"]
+summary = "Replace 22 packaged rooftop units, 3 to 15 tons, at two elementary schools 6 miles apart during one summer break. Units are R-22 with failed economizers; new units require factory BACnet cards, hail guards and curb adapters. Both roofs were replaced in 2022 and remain under warranty."
+highlights = ["roof warranty kept intact with the original roofer on site", "two crews so both schools finish in the same six weeks"]
+scope = ["Furnish and install hail guards on all condenser coils"]
+clarification = ["Roofing warranty inspection by the original roofing contractor"]
+reference = ["Wexmoor County Schools district preventive maintenance agreement (2023)"]
+
+[[bid]]
+title = "Chiller replacement, Dunmere High School"
+client = "Dunmere Public Schools"
+facility = "Dunmere High School chiller yard"
+year = 2022
+categories = ["k12-schools", "central-plant"]
+parts = ["approach", "qualifications", "service"]
+summary = "Replace a 240-ton air-cooled chiller and two chilled water pumps serving a 185,000 square foot high school. The existing chiller sits in a fenced yard beside the auditorium; replacement must be complete before spring cooling season and includes a three-year maintenance plan."
+highlights = ["low-noise chiller chosen for the yard beside the auditorium", "cutover during spring break with cooling ready by April"]
+scope = ["Extend concrete equipment pad for the longer chiller frame"]
+task = ["Annual cleaning of air-cooled condenser coils"]
+
+# ---- Higher education and laboratories ----
+
+[[bid]]
+title = "Chiller plant modernization, Tessaly State College central plant"
+client = "Tessaly State College"
+facility = "Central utility plant serving 14 campus buildings"
+year = 2024
+categories = ["higher-education", "central-plant"]
+parts = ["approach", "qualifications"]
+summary = "Replace two 600-ton centrifugal chillers with two 700-ton variable-speed machines, convert the plant to variable primary flow and replace a three-cell cooling tower. The plant serves 14 campus buildings and must hold at least 600 tons of capacity through the May-to-September construction window."
+highlights = ["600 tons always available with a rental chiller on the loop", "variable primary flow that cuts pumping energy by a third"]
+scope = ["Convert plant from primary-secondary to variable primary flow"]
+clarification = ["Electrical feed for rental chiller by campus electricians"]
+reference = ["Tessaly State College chilled water loop extension (2022)"]
+
+[[bid]]
+title = "Residence hall VRF installation, Aldous Hall"
+client = "Tessaly State College"
+facility = "Aldous Hall, five-story 180-bed residence hall"
+year = 2025
+categories = ["higher-education", "vrf-heat-pumps", "multifamily-housing"]
+parts = ["approach", "qualifications"]
+summary = "Add cooling to a five-story, 180-bed residence hall built in 1968 with steam radiators only. Scope is a 110-ton heat-recovery VRF system with a ducted unit in each of 92 rooms and ventilation air from two rooftop energy recovery units, built in one summer."
+highlights = ["92 rooms finished in the ten weeks between move-out and move-in", "risers routed through closets so corridor ceilings stay closed"]
+scope = ["Route refrigerant risers through stacked closets on each floor"]
+
+[[bid]]
+title = "Science building fume hood exhaust upgrade"
+client = "Tessaly State College"
+facility = "Whitlow Science Building, four stories"
+year = 2023
+categories = ["laboratories", "higher-education", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Replace constant-volume fume hood exhaust serving 46 hoods in a four-story, 88,000 square foot science building with a manifolded variable-volume system. Includes three high-plume roof fans in an N+1 arrangement, venturi air valves at each hood and lab, and hood recertification before fall classes."
+highlights = ["manifolded exhaust with a standby fan so hoods never lose flow", "hoods recertified floor by floor before fall classes"]
+scope = ["Manifold individual hood exhausts into a common roof plenum"]
+clarification = ["Excludes replacement of existing fume hoods and sashes"]
+
+[[bid]]
+title = "Campus BAS migration to Niagara 4"
+client = "Corvane Community College"
+facility = "Nine buildings on the main campus"
+year = 2024
+categories = ["higher-education", "building-controls"]
+parts = ["approach", "qualifications", "service"]
+summary = "Migrate nine campus buildings, about 4,200 points, from an end-of-life proprietary building automation system to an open Niagara 4 platform over 18 months. Buildings stay occupied; each cutover must fit a weekend. Includes new graphics, campus energy dashboard and a three-year support agreement."
+highlights = ["one building per weekend with the old system as fallback until Monday", "open licensing so the college can bid future work to any integrator"]
+scope = ["Run old and new front ends in parallel during each cutover"]
+task = ["Quarterly on-site tuning day with campus facilities staff"]
+
+[[bid]]
+title = "Library air handler replacement, Hadley Library"
+client = "Corvane Community College"
+facility = "Hadley Library, three stories with basement mechanical room"
+year = 2022
+categories = ["higher-education", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Replace two built-up air handlers, 32,000 CFM each, in the basement mechanical room of a three-story, 70,000 square foot library. New units must be delivered knocked down and assembled in place; the rare books room needs humidity held between 40 and 50 percent throughout."
+highlights = ["knocked-down units assembled in the basement with no wall removal", "temporary humidity control for the rare books room"]
+scope = ["Assemble knocked-down air handler sections in the mechanical room"]
+equipment = ["DriSteem steam humidifiers"]
+
+[[bid]]
+title = "Student union rooftop unit replacement"
+client = "Osterby Institute of Technology"
+facility = "Student union, dining hall and bookstore"
+year = 2023
+categories = ["higher-education", "rooftop-units"]
+parts = ["approach", "qualifications"]
+summary = "Replace nine rooftop units, 10 to 40 tons, on a 62,000 square foot student union with a dining hall and bookstore. The building stays open over the summer for orientation, so each unit's downtime is limited to 48 hours and lifts must avoid the main entrance plaza."
+highlights = ["each unit down no more than 48 hours during orientation season", "crane set on the service drive, away from the entrance plaza"]
+clarification = ["Campus police to control pedestrian traffic during lifts"]
+
+[[bid]]
+title = "Campus HVAC service agreement"
+client = "Corvane Community College"
+facility = "Nine buildings on the main campus"
+year = 2026
+categories = ["higher-education", "service-agreements"]
+parts = ["qualifications", "service"]
+summary = "Annual service agreement, renewable for four years, for nine campus buildings: two 300-ton water-cooled chillers, a two-cell cooling tower, four condensing boilers, 31 air handlers and the campus building automation system. Scheduled maintenance is to be weighted toward semester breaks."
+highlights = ["same team that migrated the campus controls in 2024", "major maintenance scheduled inside semester breaks"]
+task = ["Winter-break teardown inspection of one chiller each year"]
+
+[[bid]]
+title = "Engineering lab ventilation renovation, Renner Hall"
+client = "Osterby Institute of Technology"
+facility = "Renner Hall, second-floor engineering laboratories"
+year = 2025
+categories = ["laboratories", "higher-education"]
+parts = ["approach", "qualifications"]
+summary = "Renovate ventilation for six teaching and research labs, 18,500 square feet, on the second floor of an occupied engineering building. Scope includes 14 new fume hood connections, snorkel exhaust at welding and soldering benches, a 16,000 CFM makeup air handler and lab pressure controls."
+highlights = ["first-floor classes continue with the work above sealed off", "snorkel exhaust sized from the lab's actual bench layout"]
+scope = ["Furnish and install snorkel exhaust arms at work benches"]
+
+# ---- Healthcare ----
+
+[[bid]]
+title = "Chiller replacement, Marrowfield Regional Medical Center East Tower"
+client = "Marrowfield Regional Medical Center"
+facility = "East Tower basement chiller plant, 310-bed hospital"
+year = 2023
+categories = ["healthcare", "central-plant"]
+parts = ["approach", "qualifications"]
+summary = "Replace two 450-ton centrifugal chillers in the East Tower basement plant of a 310-bed hospital with no interruption to chilled water for surgery, imaging and patient floors. Chillers must be rigged through an areaway; a 500-ton temporary chiller is required for the duration."
+highlights = ["one chiller replaced at a time with a temporary chiller as backup", "every cutover done at night with facilities staff on the valves"]
+scope = ["Lower chillers through the east areaway with a hydraulic gantry"]
+clarification = ["Temporary chiller location and power connection point by hospital"]
+reference = ["Marrowfield Regional Medical Center data room cooling redundancy (2022)"]
+
+[[bid]]
+title = "Operating room air handler replacement"
+client = "Marrowfield Regional Medical Center"
+facility = "Surgery department, six operating rooms and sterile processing"
+year = 2025
+categories = ["healthcare", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Replace two air handlers, 24,000 CFM each, serving six operating rooms and sterile processing. Only two operating rooms may be out of service at a time; each phase needs a temporary air handler, HEPA final filtration and verified 20 air changes per hour before turnover."
+highlights = ["four of six operating rooms in service through every phase", "air changes and pressure verified before each room is released"]
+scope = ["Provide temporary air handler with HEPA filtration for each phase"]
+
+[[bid]]
+title = "Isolation room conversion, 4 West"
+client = "Kestrel Falls Community Hospital"
+facility = "Fourth-floor medical-surgical unit, 140-bed hospital"
+year = 2021
+categories = ["healthcare", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Convert eight patient rooms on the fourth floor of a 140-bed community hospital to airborne infection isolation rooms. Each room needs dedicated exhaust at 12 air changes per hour, a pressure monitor at the door and connection to a new HEPA-filtered roof exhaust fan."
+highlights = ["two rooms converted per week with the rest of the unit open", "dedicated exhaust riser that avoids the occupied third floor"]
+scope = ["Furnish and install bag-in/bag-out HEPA exhaust filter housing"]
+clarification = ["Excludes room finishes, doors and hardware"]
+
+[[bid]]
+title = "Medical office building rooftop unit replacement"
+client = "Halbrook Health Partners"
+facility = "Halbrook Medical Arts Building, three stories"
+year = 2024
+categories = ["healthcare", "rooftop-units"]
+parts = ["approach", "qualifications", "service"]
+summary = "Replace 11 rooftop units, 7.5 to 30 tons, on a three-story, 58,000 square foot medical office building with clinics and an imaging suite. Clinics stay open; lifts are limited to Saturdays, and the imaging suite's unit needs a temporary unit during changeover. Includes a two-year service plan."
+highlights = ["Saturday crane lifts so no clinic appointments are moved", "temporary unit keeps the imaging suite cooled during changeover"]
+clarification = ["Excludes imaging equipment chiller and process cooling"]
+task = ["Monthly filter changes on the imaging suite unit"]
+
+[[bid]]
+title = "Boiler and steam system upgrade"
+client = "Kestrel Falls Community Hospital"
+facility = "Central boiler plant, 140-bed hospital"
+year = 2022
+categories = ["healthcare", "central-plant"]
+parts = ["approach", "qualifications"]
+summary = "Replace two 250 HP firetube steam boilers, the deaerator and the condensate return system at a 140-bed hospital. Steam for sterilization, humidification and heating must be maintained; one existing boiler stays on line until the first new boiler is commissioned and inspected."
+highlights = ["steam never interrupted for sterile processing", "old and new boilers overlapped until the state inspection passes"]
+scope = ["Furnish and install deaerator and condensate return pumps"]
+equipment = ["Spirax Sarco condensate return units"]
+credential = ["Steam plant changeovers completed in two operating hospitals"]
+
+[[bid]]
+title = "Hospital BAS upgrade, Metasys migration"
+client = "Marrowfield Regional Medical Center"
+facility = "Main hospital and East Tower"
+year = 2026
+categories = ["healthcare", "building-controls"]
+parts = ["approach", "qualifications"]
+summary = "Upgrade the hospital's building automation system from legacy N2 field controllers to current BACnet controllers, about 5,600 points across the main hospital and East Tower. Critical spaces need pressure and temperature alarms kept live throughout, with cutovers approved by infection control."
+highlights = ["critical-room alarms kept live through every controller swap", "one air handler per night with rollback before the morning shift"]
+scope = ["Replace legacy N2 field controllers with BACnet MS/TP controllers"]
+clarification = ["Excludes replacement of pneumatic actuators on terminal units"]
+
+[[bid]]
+title = "Outpatient surgery center HVAC service agreement"
+client = "Halbrook Health Partners"
+facility = "Halbrook Surgery Center, four operating rooms"
+year = 2025
+categories = ["healthcare", "service-agreements"]
+parts = ["qualifications", "service"]
+summary = "Two-year service agreement for a 26,000 square foot outpatient surgery center with four operating rooms: two custom air handlers, a 90-ton air-cooled chiller, two condensing boilers, steam humidifiers and room pressure monitors. Records must support the center's accreditation survey."
+highlights = ["maintenance done on Sundays when no cases are scheduled", "records laid out the way accreditation surveyors ask for them"]
+task = ["Quarterly steam humidifier inspection and cleaning"]
+
+[[bid]]
+title = "Pharmacy cleanroom HVAC, USP 797 compliance"
+client = "Kestrel Falls Community Hospital"
+facility = "Inpatient pharmacy sterile compounding suite"
+year = 2024
+categories = ["healthcare", "laboratories"]
+parts = ["approach", "qualifications"]
+summary = "Build out HVAC for a 1,100 square foot sterile compounding suite: ISO 7 buffer room, ISO 7 hazardous drug room at negative pressure and ISO 8 anteroom. Includes a dedicated air handler, ceiling HEPA fan filter units, pressure monitoring and third-party certification support."
+highlights = ["existing pharmacy stays in operation until the new suite certifies", "pressure cascade proven before the certifier arrives"]
+scope = ["Furnish and install ceiling HEPA fan filter units"]
+equipment = ["Envirco MAC 10 fan filter units"]
+clarification = ["Excludes biological safety cabinets and compounding isolators"]
+
+# ---- Municipal buildings ----
+
+[[bid]]
+title = "City Hall HVAC renovation"
+client = "City of Brennock"
+facility = "Brennock City Hall, three-story 1931 building"
+year = 2023
+categories = ["municipal-buildings", "vrf-heat-pumps"]
+parts = ["approach", "qualifications"]
+summary = "Replace the steam radiators and window units in a 1931 three-story, 44,000 square foot city hall with a 96-ton heat-recovery VRF system and dedicated outdoor air. City offices and the council chamber stay in use; plaster ceilings and marble corridors must be protected."
+highlights = ["small refrigerant lines instead of ductwork through plaster ceilings", "council chamber finished between two regular meetings"]
+scope = ["Conceal refrigerant piping in existing radiator chases"]
+clarification = ["Excludes removal of abandoned steam radiators"]
+
+[[bid]]
+title = "Public library rooftop unit replacement"
+client = "City of Brennock"
+facility = "Brennock Public Library, main branch"
+year = 2022
+categories = ["municipal-buildings", "rooftop-units"]
+parts = ["approach", "qualifications"]
+summary = "Replace six rooftop units totaling 85 tons on the 31,000 square foot main branch library. The library stays open six days a week; lifts are limited to Sundays and Monday mornings, and the children's wing unit must be changed out in a single day."
+highlights = ["Sunday lifts so the library never closes", "children's wing changed out in a single day"]
+clarification = ["Library to close the parking lot on lift days"]
+
+[[bid]]
+title = "County courthouse chiller and tower replacement"
+client = "Wexmoor County"
+facility = "Wexmoor County Courthouse, five stories"
+year = 2024
+categories = ["municipal-buildings", "central-plant"]
+parts = ["approach", "qualifications", "service"]
+summary = "Replace a 320-ton water-cooled chiller, a two-cell rooftop cooling tower and condenser water pumps at a five-story, 128,000 square foot courthouse. Court stays in session; tower steel must be lifted on a weekend with the street closed. Includes a five-year maintenance plan."
+highlights = ["tower lifted during a weekend street closure", "courtrooms cooled by a temporary chiller during the swap"]
+scope = ["Replace cooling tower support steel and vibration isolators"]
+task = ["Quarterly Legionella sampling of cooling tower water"]
+
+[[bid]]
+title = "Municipal buildings controls standardization"
+client = "City of Kestrel Falls"
+facility = "City hall, two libraries, recreation center and public works building"
+year = 2025
+categories = ["municipal-buildings", "building-controls"]
+parts = ["approach", "qualifications", "service"]
+summary = "Replace three different legacy control systems in five city buildings, about 1,900 points, with one open BACnet platform and a single web front end for the facilities division. Includes standard graphics, energy trending and three years of software support and remote monitoring."
+highlights = ["five buildings on one screen for a two-person facilities staff", "standard graphics and point names across every building"]
+scope = ["Standardize point naming and graphics across all five buildings"]
+task = ["Monthly energy summary for the facilities division"]
+
+[[bid]]
+title = "Community center HVAC replacement"
+client = "Town of Selwick"
+facility = "Selwick Community Center"
+year = 2021
+categories = ["municipal-buildings", "rooftop-units"]
+parts = ["approach", "qualifications"]
+summary = "Replace four rooftop units and two split systems, 52 tons total, at an 18,000 square foot community center with a gymnasium, meeting rooms and a senior lunch program. The building also serves as the town's cooling shelter, so work must finish before June 1."
+highlights = ["finished before June so the cooling shelter is ready", "senior lunch program runs every day of construction"]
+clarification = ["Excludes kitchen hood and cooking equipment"]
+
+[[bid]]
+title = "County administration building VAV retrofit"
+client = "Wexmoor County"
+facility = "Wexmoor County Administration Building, four floors"
+year = 2022
+categories = ["municipal-buildings", "building-controls"]
+parts = ["approach", "qualifications"]
+summary = "Retrofit 142 pneumatic VAV boxes with DDC controllers and electric actuators on four floors of a 76,000 square foot county administration building, and add variable frequency drives to two supply fans. Offices are occupied; work above ceilings is limited to evenings."
+highlights = ["evening work so county offices open on time every morning", "utility rebate covers part of the fan drive cost"]
+scope = ["Remove air compressor and pneumatic main after final cutover"]
+
+[[bid]]
+title = "Citywide HVAC maintenance agreement"
+client = "City of Brennock"
+facility = "Fourteen city buildings"
+year = 2024
+categories = ["municipal-buildings", "service-agreements"]
+parts = ["approach", "qualifications", "service"]
+summary = "Three-year maintenance agreement for 14 city buildings including city hall, the main library, three fire stations and the public works campus: 61 rooftop units, 7 boilers, a VRF system and 22 split systems. Begins with a baseline condition assessment and a deficiency list with budget pricing."
+highlights = ["baseline assessment finished in the first 30 days", "deficiency list ranked so council can budget repairs by year"]
+scope = ["Deliver ranked deficiency list with budget pricing within 45 days"]
+task = ["Semiannual inspection of fire station bay heaters"]
+
+[[bid]]
+title = "Senior center heat pump conversion"
+client = "Town of Selwick"
+facility = "Selwick Senior Center"
+year = 2026
+categories = ["municipal-buildings", "vrf-heat-pumps"]
+parts = ["approach", "qualifications"]
+summary = "Convert a 12,500 square foot senior center from two oil-fired furnaces and split-system cooling to cold-climate heat pumps: a 30-ton VRF system and an energy recovery ventilator. The center remains open weekdays; the oil tank is removed by others."
+highlights = ["cold-climate heat pumps rated for full heat at 5 degrees", "center stays open with one wing converted at a time"]
+scope = ["Remove oil-fired furnaces and cap fuel oil piping"]
+clarification = ["Oil tank removal and soil testing by others"]
+
+[[bid]]
+title = "Public works garage ventilation and heating"
+client = "City of Kestrel Falls"
+facility = "Public works fleet maintenance garage, eight service bays"
+year = 2023
+categories = ["municipal-buildings", "ventilation-iaq", "industrial"]
+parts = ["approach", "qualifications"]
+summary = "Replace heating and ventilation in a 24,000 square foot fleet maintenance garage with eight service bays. Scope includes gas-fired infrared tube heaters, a 12,000 CFM makeup air unit, carbon monoxide and nitrogen dioxide detection with exhaust interlock and tailpipe exhaust reels at each bay."
+highlights = ["gas detection runs exhaust only when vehicles are idling", "four bays always in service for snow season readiness"]
+scope = ["Furnish and install CO and NO2 detection with exhaust interlock"]
+equipment = ["Re-Verber-Ray infrared tube heaters"]
+
+# ---- Public safety ----
+
+[[bid]]
+title = "Fire Station 3 HVAC replacement"
+client = "City of Brennock"
+facility = "Fire Station 3, living quarters and three apparatus bays"
+year = 2024
+categories = ["public-safety", "rooftop-units"]
+parts = ["approach", "qualifications"]
+summary = "Replace two rooftop units and a split system, 22 tons total, serving the living quarters, kitchen and offices of a three-bay fire station, plus four gas unit heaters in the apparatus bays. The station stays in service around the clock with crews sleeping on site."
+highlights = ["bunk rooms never without heating or cooling overnight", "apparatus bay doors kept clear for calls at all times"]
+clarification = ["Work stops and the apron is cleared during calls"]
+reference = ["Brennock City Hall HVAC renovation (2023)"]
+
+[[bid]]
+title = "Vehicle exhaust capture, Stations 1 and 2"
+client = "Vantry Fire Protection District"
+facility = "Fire Stations 1 and 2, seven apparatus bays"
+year = 2022
+categories = ["public-safety", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Install source-capture vehicle exhaust systems in seven apparatus bays at two fire stations: sliding rail systems with magnetic nozzle release, two 5 HP exhaust fans per station and controls that start on engine pressure. Includes bay ventilation balancing and firefighter training."
+highlights = ["hoses release automatically as apparatus leave the bay", "each station finished in four working days"]
+scope = ["Furnish and install overhead rail systems with automatic nozzle release"]
+credential = ["Vehicle exhaust capture installed in 40 apparatus bays"]
+
+[[bid]]
+title = "911 dispatch center cooling upgrade"
+client = "Wexmoor County"
+facility = "Wexmoor County 911 communications center"
+year = 2025
+categories = ["public-safety", "data-centers"]
+parts = ["approach", "qualifications", "service"]
+summary = "Replace two 10-ton computer room units and add a third for N+1 redundancy in the equipment room of a county 911 center, and replace the 15-ton rooftop unit serving the dispatch floor. Dispatch operates 24 hours; cooling to the equipment room cannot drop at any point."
+highlights = ["third unit installed first so redundancy starts on day one", "dispatch floor cooled by a temporary unit during the rooftop swap"]
+scope = ["Install the third cooling unit before removing either existing unit"]
+reference = ["Wexmoor County Courthouse chiller and tower replacement (2024)"]
+task = ["Monthly inspection of dispatch equipment room cooling units"]
+
+[[bid]]
+title = "County jail housing unit air handler replacement"
+client = "Wexmoor County"
+facility = "Wexmoor County Detention Center, housing units B and C"
+year = 2023
+categories = ["public-safety", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Replace four air handlers, 9,000 CFM each, serving two 64-bed housing units at a county detention center, with smoke exhaust fans and security grilles in the dayrooms and cells. One housing unit is vacated at a time for a maximum of 21 days each."
+highlights = ["each housing unit returned inside the 21-day vacancy window", "daily tool counts signed off by the shift sergeant"]
+scope = ["Furnish and install smoke exhaust fans with firefighter override"]
+equipment = ["Daikin Vision air handling units"]
+clarification = ["Security glazing and cell door work by others"]
+
+[[bid]]
+title = "Police headquarters controls and VAV upgrade"
+client = "City of Kestrel Falls"
+facility = "Kestrel Falls Police Headquarters"
+year = 2021
+categories = ["public-safety", "building-controls"]
+parts = ["approach", "qualifications"]
+summary = "Replace the control system and 58 VAV box controllers in a 41,000 square foot police headquarters with holding cells, an evidence room and a small dispatch area. Evidence storage needs dedicated exhaust kept negative, and all crew members require background clearance."
+highlights = ["evidence room held negative through the whole changeover", "every crew member cleared before mobilization"]
+scope = ["Add pressure monitoring and alarm at the evidence room"]
+
+[[bid]]
+title = "Fire district HVAC service agreement"
+client = "Vantry Fire Protection District"
+facility = "Five fire stations and the training center"
+year = 2026
+categories = ["public-safety", "service-agreements"]
+parts = ["qualifications", "service"]
+summary = "Three-year service agreement for five fire stations and a training center: 14 rooftop and split systems, 23 gas unit heaters, 5 kitchen exhaust systems and vehicle exhaust capture in 16 bays. Technicians must be able to work around active crews and respond within two hours."
+highlights = ["technicians who installed the district's exhaust capture systems", "visits scheduled around shift change, not through it"]
+task = ["Annual run test of vehicle exhaust capture fans and controls"]
+
+[[bid]]
+title = "Emergency operations center VRF and dedicated outdoor air"
+client = "Wexmoor County"
+facility = "Wexmoor County Emergency Operations Center"
+year = 2024
+categories = ["public-safety", "vrf-heat-pumps"]
+parts = ["approach", "qualifications", "service"]
+summary = "Install two independent 20-ton VRF systems and a dedicated outdoor air unit in a 9,800 square foot emergency operations center, each system on its own generator-backed circuit so half the cooling survives any single failure. Includes controls integration and a three-year maintenance plan."
+highlights = ["two independent systems so one failure never takes out the room", "both systems on generator power and tested under load"]
+scope = ["Test both systems on generator power before turnover"]
+task = ["Annual generator-power run test of both VRF systems"]
+
+# ---- Office buildings ----
+
+[[bid]]
+title = "Tenant floor VAV and controls retrofit, 400 Garrow Plaza"
+client = "Garrow Property Group"
+facility = "400 Garrow Plaza, floors 6 through 12"
+year = 2023
+categories = ["office-buildings", "building-controls"]
+parts = ["approach", "qualifications"]
+summary = "Retrofit 310 VAV boxes on seven occupied tenant floors of a 12-story, 240,000 square foot office tower from pneumatic to DDC control, and tie floor-level air handlers into a new Niagara front end. Tenant spaces are available weeknights after 6 p.m. and weekends only."
+highlights = ["one floor per week, ceilings closed before tenants arrive", "tenant comfort complaints tracked floor by floor, before and after"]
+scope = ["Restore ceiling tiles and clean work areas before 7 a.m."]
+
+[[bid]]
+title = "Cooling tower replacement, Lowmere Center"
+client = "Lowmere Commercial Realty"
+facility = "Lowmere Center, eight-story office building"
+year = 2022
+categories = ["office-buildings", "central-plant"]
+parts = ["approach", "qualifications"]
+summary = "Replace a two-cell, 800-ton rooftop cooling tower and condenser water piping to the penthouse on an eight-story office building. The tower must be lifted in sections by a 300-ton crane over a weekend in the shoulder season, with the building's data tenants kept cooled."
+highlights = ["tower swapped in one weekend during the shoulder season", "data tenants kept cooled by a temporary fluid cooler"]
+scope = ["Provide temporary fluid cooler for the tenant condenser water loop"]
+clarification = ["Street closure permit and traffic control by owner"]
+
+[[bid]]
+title = "Rooftop unit replacement, Pinecastle Office Park Buildings A-C"
+client = "Pinecastle Office Partners"
+facility = "Pinecastle Office Park, three single-story multi-tenant buildings"
+year = 2025
+categories = ["office-buildings", "rooftop-units"]
+parts = ["approach", "qualifications", "service"]
+summary = "Replace 26 rooftop units, 5 to 20 tons, across three single-story multi-tenant office buildings totaling 112,000 square feet. Work is phased by building over six weeks with lifts before 7 a.m., and each unit gets a networked thermostat. Includes a three-year maintenance plan."
+highlights = ["lifts done before 7 a.m. so tenants never lose a workday", "one building at a time, each finished in two weeks"]
+equipment = ["Trane Foundation packaged rooftop units"]
+reference = ["Pinecastle Office Park Building D tenant fit-out HVAC (2023)"]
+task = ["Semiannual check of thermostat schedules with each tenant"]
+
+[[bid]]
+title = "Portfolio HVAC service agreement"
+client = "Garrow Property Group"
+facility = "Six office buildings, 610,000 square feet"
+year = 2024
+categories = ["office-buildings", "service-agreements"]
+parts = ["service"]
+summary = "Renewal of the preventive maintenance agreement for six office buildings totaling 610,000 square feet: two chiller plants, 5 cooling tower cells, 48 air handlers, 94 rooftop units and four building automation systems. Tenant comfort calls are dispatched through the property manager's work order system."
+highlights = ["technicians already know all six buildings and their tenants", "comfort calls closed in the property manager's own work order system"]
+task = ["Monthly review of open tenant comfort work orders"]
+
+[[bid]]
+title = "Lobby and atrium air handler replacement, One Lowmere Square"
+client = "Lowmere Commercial Realty"
+facility = "One Lowmere Square, five-story atrium and lobby"
+year = 2021
+categories = ["office-buildings", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Replace a 28,000 CFM air handler serving the five-story atrium and lobby of a 190,000 square foot office building, including new smoke control dampers and a return fan. The unit sits in a mezzanine mechanical room reached only through the lobby."
+highlights = ["sections moved through the lobby overnight on protected floors", "atrium smoke control retested with the fire marshal present"]
+scope = ["Retest atrium smoke control sequence with the fire marshal"]
+equipment = ["Trane Performance Climate Changer air handlers"]
+
+[[bid]]
+title = "Chiller retrofit with variable speed drives, 400 Garrow Plaza"
+client = "Garrow Property Group"
+facility = "400 Garrow Plaza penthouse chiller plant"
+year = 2026
+categories = ["office-buildings", "central-plant"]
+parts = ["approach", "qualifications"]
+summary = "Retrofit two 500-ton centrifugal chillers with variable speed drives and new control panels, and add drives to condenser and chilled water pumps at a 12-story office tower. Work happens between November and March; the owner is applying for a utility custom incentive that requires measured savings."
+highlights = ["winter schedule so the building never needs both chillers", "before-and-after trend data packaged for the utility incentive"]
+scope = ["Record baseline plant kW per ton before the retrofit"]
+
+[[bid]]
+title = "Chiller plant service agreement, Lowmere Center"
+client = "Lowmere Commercial Realty"
+facility = "Lowmere Center penthouse chiller plant"
+year = 2023
+categories = ["service-agreements", "central-plant"]
+parts = ["service"]
+summary = "Annual service agreement for the chiller plant at an eight-story office building: two 400-ton centrifugal chillers, a two-cell cooling tower, six pumps with drives and the plant controls. Includes seasonal startup and shutdown, tube cleaning, oil analysis and water treatment coordination."
+highlights = ["same crew that replaced the cooling tower in 2022", "plant efficiency reported in kW per ton every season"]
+task = ["Seasonal plant efficiency report in kW per ton"]
+
+# ---- Retail ----
+
+[[bid]]
+title = "Rooftop unit replacement program, Eastmarch Commons"
+client = "Eastmarch Retail Centers"
+facility = "Eastmarch Commons, open-air shopping center"
+year = 2023
+categories = ["retail", "rooftop-units"]
+parts = ["approach", "qualifications"]
+summary = "Replace 38 rooftop units, 3 to 12.5 tons, serving inline tenant spaces at a 215,000 square foot open-air shopping center over two budget years. Stores stay open; lifts must be finished before 9 a.m. and each tenant can be without cooling for one business day at most."
+highlights = ["eight units per morning, all lifted before stores open", "tenant-by-tenant schedule sent two weeks ahead"]
+scope = ["Notify each tenant in writing two weeks before changeover"]
+
+[[bid]]
+title = "Grocery store HVAC and dehumidification, Store 14"
+client = "Marlby & Dale Grocers"
+facility = "Store 14, 52,000 square foot supermarket"
+year = 2024
+categories = ["retail", "rooftop-units"]
+parts = ["approach", "qualifications"]
+summary = "Replace the main 60-ton sales floor air handler and four rooftop units at a 52,000 square foot supermarket, adding a desiccant dehumidification unit to hold the sales floor at 45 percent relative humidity for the refrigerated cases. The store is open 6 a.m. to 11 p.m. daily."
+highlights = ["sales floor humidity held so case doors stop fogging", "overnight changeover between closing and the morning delivery"]
+scope = ["Duct dehumidified air to the refrigerated case aisles"]
+clarification = ["Excludes refrigeration racks and case controls"]
+reference = ["Marlby & Dale Grocers Store 9 rooftop unit replacement (2022)"]
+
+[[bid]]
+title = "Multi-site retail HVAC maintenance agreement"
+client = "Eastmarch Retail Centers"
+facility = "Seven shopping centers, 412 rooftop units"
+year = 2025
+categories = ["retail", "service-agreements"]
+parts = ["approach", "qualifications", "service"]
+summary = "Three-year maintenance agreement for landlord-owned rooftop units at seven shopping centers, 412 units in total, with quarterly visits and tenant-reported service calls. Starts with a unit-by-unit inventory with age, refrigerant type and condition so the owner can plan replacements."
+highlights = ["every unit inventoried with age and condition by month three", "one invoice format for all seven centers"]
+task = ["Annual replacement priority list by center and unit age"]
+
+[[bid]]
+title = "Restaurant pad kitchen exhaust and makeup air"
+client = "Eastmarch Retail Centers"
+facility = "Eastmarch Commons, pad building C"
+year = 2022
+categories = ["retail", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Fit out kitchen ventilation for a 4,800 square foot restaurant pad building: two Type I hoods totaling 22 linear feet, a 7,500 CFM upblast exhaust fan, a tempered makeup air unit and two 10-ton rooftop units for the dining room, balanced to keep the dining room slightly positive."
+highlights = ["dining room kept positive so kitchen odors stay in the kitchen", "hood and fire suppression inspections scheduled together"]
+scope = ["Balance dining room positive relative to the kitchen"]
+
+[[bid]]
+title = "Store controls rollout, nine stores"
+client = "Marlby & Dale Grocers"
+facility = "Nine supermarkets across the region"
+year = 2026
+categories = ["retail", "building-controls"]
+parts = ["approach", "qualifications", "service"]
+summary = "Install a standard HVAC and lighting control package at nine supermarkets, with rooftop unit controllers, sales floor humidity sensors and remote access from the chain's facilities office. Stores are done one per week at night. Includes remote monitoring and alarm response for three years."
+highlights = ["same panel, graphics and setpoints in all nine stores", "one store per week, installed overnight"]
+scope = ["Build and bench-test identical control panels before shipment"]
+task = ["Weekly exception report of stores running outside setpoints"]
+
+# ---- Multifamily housing ----
+
+[[bid]]
+title = "Boiler replacement, Alder Court Apartments"
+client = "Brennock Housing Authority"
+facility = "Alder Court Apartments, 96 apartments in four buildings"
+year = 2022
+categories = ["multifamily-housing", "central-plant"]
+parts = ["approach", "qualifications"]
+summary = "Replace two 1,500 MBH atmospheric boilers and the domestic hot water heater serving 96 apartments in four three-story buildings with condensing boilers and an indirect water heater. Work is in October; residents cannot be without heat or hot water overnight."
+highlights = ["temporary boiler on the loop so residents always have heat", "hot water outage limited to one six-hour window"]
+scope = ["Connect temporary boiler to the heating loop before demolition"]
+equipment = ["Lochinvar Squire indirect water heaters"]
+clarification = ["Excludes apartment radiators, valves and thermostats"]
+
+[[bid]]
+title = "Ductless heat pump retrofit, Birchline Terrace"
+client = "Brennock Housing Authority"
+facility = "Birchline Terrace, 64 townhouse apartments"
+year = 2024
+categories = ["multifamily-housing", "vrf-heat-pumps"]
+parts = ["approach", "qualifications"]
+summary = "Install cold-climate ductless heat pumps in 64 occupied townhouse apartments heated by electric baseboard: one outdoor unit and two or three wall-mounted indoor units per apartment, 150 indoor units in total. Each apartment must be completed in one day with residents at home."
+highlights = ["four apartments a day, each finished before dinner", "residents shown how to use the remote before the crew leaves"]
+scope = ["Show each resident how to operate the remote controls"]
+equipment = ["Mitsubishi Electric Hyper-Heating outdoor units"]
+
+[[bid]]
+title = "Corridor ventilation and makeup air, The Quillon at Mill Street"
+client = "Quillon Residential"
+facility = "The Quillon at Mill Street, six-story building with 142 apartments"
+year = 2023
+categories = ["multifamily-housing", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Replace two failed rooftop corridor makeup air units, 8,000 CFM each, and rebalance bathroom and kitchen exhaust risers in a six-story, 142-apartment building. Residents report odors and door whistling; scope includes fire damper inspection access and corridor pressure testing on every floor."
+highlights = ["corridor pressure measured floor by floor, before and after", "odor complaints traced to specific risers before equipment is ordered"]
+scope = ["Measure corridor-to-apartment pressure on every floor"]
+
+[[bid]]
+title = "Senior housing VRF replacement, Garland House"
+client = "Brennock Housing Authority"
+facility = "Garland House, seven stories with 80 senior apartments"
+year = 2025
+categories = ["multifamily-housing", "vrf-heat-pumps"]
+parts = ["approach", "qualifications", "service"]
+summary = "Replace through-wall units and electric heat in 80 senior apartments and common areas of a seven-story building with a 140-ton heat-recovery VRF system. Residents stay in place; each apartment is limited to two working days. Includes a three-year maintenance plan with filter service in every apartment."
+highlights = ["two-day turnaround per apartment with a day lounge for residents", "one familiar foreman on every floor for resident questions"]
+scope = ["Infill through-wall sleeves with insulated panels"]
+task = ["Semiannual filter service inside all 80 apartments"]
+
+[[bid]]
+title = "Water-source heat pump replacement, Quillon Lofts"
+client = "Quillon Residential"
+facility = "Quillon Lofts, converted five-story mill with 58 apartments"
+year = 2021
+categories = ["multifamily-housing", "vrf-heat-pumps"]
+parts = ["approach", "qualifications"]
+summary = "Replace 58 console and closet water-source heat pumps, 0.75 to 2 tons, in a converted five-story mill building, along with the fluid cooler and loop pumps on the roof. Units are changed out apartment by apartment with the condenser loop kept in operation."
+highlights = ["loop stays live with isolation valves added at every unit", "six apartments a day with notices posted 48 hours ahead"]
+scope = ["Furnish and install isolation valves and hose kits at each unit"]
+equipment = ["Evapco closed-circuit fluid coolers"]
+
+[[bid]]
+title = "Multifamily portfolio service agreement"
+client = "Quillon Residential"
+facility = "Four apartment communities, 512 apartments"
+year = 2026
+categories = ["service-agreements", "multifamily-housing"]
+parts = ["service"]
+summary = "Two-year service agreement for central systems at four apartment communities with 512 apartments: 6 boilers, 2 fluid coolers, 9 corridor makeup air units, 31 exhaust fans and common-area rooftop units. In-apartment equipment is covered on a per-call basis at agreement rates."
+highlights = ["central systems covered, in-apartment calls at agreement rates", "site managers get a text with arrival time and technician name"]
+task = ["Annual cleaning of corridor makeup air unit burners"]
+
+# ---- Industrial ----
+
+[[bid]]
+title = "Foundry makeup air and exhaust"
+client = "Varley Precision Castings"
+facility = "Melt deck and pouring floor, 140,000 square foot foundry"
+year = 2023
+categories = ["industrial", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Add 120,000 CFM of tempered makeup air and rebalance general exhaust for the melt deck and pouring floor of a 140,000 square foot foundry that runs at strong negative pressure. Includes three direct-fired units on roof steel and distribution duct above crane rails."
+highlights = ["building brought back to neutral so doors and burners work properly", "roof steel and units set during the July shutdown week"]
+scope = ["Route distribution duct above crane rails after a clearance survey"]
+clarification = ["Roof framing reinforcement by owner's structural contractor"]
+
+[[bid]]
+title = "Process chiller replacement"
+client = "Calder Ridge Plastics"
+facility = "Injection molding plant, process cooling room"
+year = 2024
+categories = ["industrial", "central-plant"]
+parts = ["approach", "qualifications", "service"]
+summary = "Replace two 150-ton process chillers and the tower water pump skid serving 22 injection molding machines. The plant runs three shifts; only one chiller may be down at a time and the final loop tie-in must happen in a 36-hour holiday shutdown. Includes a maintenance plan."
+highlights = ["one chiller always running so no press sits idle", "final tie-in rehearsed for the 36-hour holiday window"]
+scope = ["Prefabricate pipe spools ahead of the shutdown tie-in"]
+task = ["Quarterly process loop water quality test"]
+
+[[bid]]
+title = "Food processing room air handling"
+client = "Northmere Foods"
+facility = "Ready-to-eat packaging room, 16,000 square feet"
+year = 2025
+categories = ["industrial", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Replace two air handlers serving a 16,000 square foot ready-to-eat packaging room held at 38 degrees, using washdown-rated stainless units with HEPA final filters and the room kept positive to adjacent raw areas. Work must fit the plant's weekend sanitation windows."
+highlights = ["washdown-rated stainless units that pass the plant's sanitation audit", "room kept positive to raw areas during every phase"]
+scope = ["Furnish and install washdown-rated stainless steel air handlers"]
+clarification = ["Sanitation and swab testing after each work window by owner"]
+
+[[bid]]
+title = "Plant office and QC lab rooftop replacement"
+client = "Calder Ridge Plastics"
+facility = "Front office and quality control lab, 14,000 square feet"
+year = 2022
+categories = ["industrial", "rooftop-units"]
+parts = ["approach", "qualifications"]
+summary = "Replace five rooftop units, 5 to 15 tons, serving the front office and quality control lab of an injection molding plant. The lab needs 70 degrees and 50 percent relative humidity held within tight limits for dimensional inspection, so its unit gets hot gas reheat."
+highlights = ["lab unit with hot gas reheat to hold humidity for inspection", "all five units swapped in one Saturday"]
+scope = ["Trend lab temperature and humidity for 72 hours after startup"]
+
+[[bid]]
+title = "Warehouse heating and destratification"
+client = "Northmere Foods"
+facility = "Dry goods distribution warehouse, 210,000 square feet"
+year = 2026
+categories = ["industrial", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Replace 18 failing gas unit heaters in a 210,000 square foot dry goods warehouse with 32-foot clear height using six high-efficiency direct-fired heaters and eight high-volume low-speed fans. Racking and forklift traffic stay in operation; lifts work in closed aisles only."
+highlights = ["fewer, larger heaters so less equipment hangs over the racking", "one aisle closed at a time with forklift traffic rerouted"]
+scope = ["Hang fans and heaters from scissor lifts in closed aisles"]
+reference = ["Northmere Foods QC lab build-out (2023)"]
+
+# ---- Data centers ----
+
+[[bid]]
+title = "Data hall cooling expansion, Hall B"
+client = "Ironvale Data Centers"
+facility = "Ironvale Brennock campus, Hall B"
+year = 2024
+categories = ["data-centers", "central-plant"]
+parts = ["approach", "qualifications"]
+summary = "Add 600 tons of cooling for a 1.8 MW data hall expansion: two air-cooled chillers with free cooling, twelve 30-ton chilled water air handlers and a second chilled water loop tied to the live plant. Hall A stays in production; every tie-in needs an approved method of procedure."
+highlights = ["Hall A never drops below N+1 during tie-ins", "hot taps instead of loop shutdowns at both tie-in points"]
+scope = ["Make live tie-ins by hot tap with double isolation"]
+clarification = ["Customer notifications for maintenance windows by owner"]
+
+[[bid]]
+title = "CRAC unit replacement, Meridale Credit Union data center"
+client = "Meridale Credit Union"
+facility = "Operations center data room, 3,200 square feet"
+year = 2023
+categories = ["data-centers"]
+parts = ["approach", "qualifications", "service"]
+summary = "Replace four 20-ton direct-expansion computer room units and their roof condensers in a 3,200 square foot raised-floor data room at a credit union operations center. Three units must run at all times; work is limited to nights and weekends. Includes a three-year maintenance plan."
+highlights = ["three of four units running through every swap", "refrigerant lines reused only after a nitrogen pressure test"]
+scope = ["Pressure test existing refrigerant lines before reuse"]
+task = ["Quarterly review of room temperature and humidity trends"]
+
+[[bid]]
+title = "Data center critical cooling service agreement"
+client = "Ironvale Data Centers"
+facility = "Ironvale Brennock campus, Halls A and B"
+year = 2025
+categories = ["data-centers", "service-agreements"]
+parts = ["approach", "qualifications", "service"]
+summary = "Three-year critical cooling service agreement for two data halls: four air-cooled chillers, 26 chilled water air handlers, 8 pumps and the plant controls. Requires a two-hour response, maintenance only under approved procedures and in customer-approved windows, and spare parts stocked on site."
+highlights = ["two-hour response from technicians who built Hall B", "spare fans, valves and controllers kept on the owner's shelf"]
+scope = ["Write maintenance procedures for owner approval before the first visit"]
+task = ["Annual review of on-site spare parts inventory"]
+
+[[bid]]
+title = "Hospital data room cooling redundancy"
+client = "Marrowfield Regional Medical Center"
+facility = "Main hospital data room, 1,400 square feet"
+year = 2022
+categories = ["data-centers", "healthcare"]
+parts = ["approach", "qualifications"]
+summary = "Add redundant cooling to the 1,400 square foot main data room of a 310-bed hospital, now served by a single 15-ton unit: two new 15-ton units on separate electrical feeds, one on the hospital chilled water loop and one with a roof condenser. No outage of clinical systems is permitted."
+highlights = ["two cooling sources so a chilled water outage is survivable", "ceiling work done under containment to protect the server racks"]
+scope = ["Connect one unit to chilled water and one to a roof condenser"]
+
+[[bid]]
+title = "Chilled water loop and air handler fit-out, Hall C"
+client = "Ironvale Data Centers"
+facility = "Ironvale Brennock campus, Hall C"
+year = 2026
+categories = ["data-centers", "central-plant"]
+parts = ["approach", "qualifications", "service"]
+summary = "Fit out cooling for a 2.4 MW data hall: three 350-ton air-cooled chillers, a looped chilled water main with sectional valves, sixteen chilled water air handlers and thermal storage for ride-through. Includes integrated systems testing under load bank and a maintenance plan from turnover."
+highlights = ["looped main with sectional valves so any section can be isolated", "load bank testing finished before the first customer cage is built"]
+scope = ["Furnish and install chilled water thermal storage tank"]
+task = ["Semiannual exercise of all loop sectional valves"]
+
+# ---- Hospitality ----
+
+[[bid]]
+title = "Guest room unit and corridor makeup air replacement"
+client = "Larkmoor Hotel Group"
+facility = "Larkmoor Grand Hotel, nine stories with 212 guest rooms"
+year = 2023
+categories = ["hospitality", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Replace 212 packaged terminal air conditioners and two corridor makeup air units at a nine-story, 212-room hotel. One floor of 24 rooms is released at a time for three days; noisy work is limited to 9 a.m. to 5 p.m. and the hotel remains open."
+highlights = ["24 rooms turned in three days, floor by floor", "new wall sleeves only where the old ones have failed"]
+scope = ["Inspect existing wall sleeves and replace where corroded"]
+
+[[bid]]
+title = "Hotel boiler and domestic hot water plant"
+client = "Larkmoor Hotel Group"
+facility = "Larkmoor Grand Hotel basement boiler room"
+year = 2022
+categories = ["hospitality", "central-plant"]
+parts = ["approach", "qualifications"]
+summary = "Replace two heating boilers and three domestic water heaters at a 212-room hotel with four condensing boilers and two 500-gallon storage tanks sized for morning shower peak and the laundry. Hot water outages are limited to 1 a.m. to 5 a.m. on two nights."
+highlights = ["hot water off only between 1 and 5 a.m., on two nights", "plant sized for the morning shower peak, not nameplate"]
+scope = ["Furnish and install domestic hot water storage tanks and mixing valve"]
+clarification = ["Excludes guest room plumbing fixtures and risers"]
+
+[[bid]]
+title = "Convention center chiller replacement"
+client = "Kestrel Falls Convention Center Authority"
+facility = "Kestrel Falls Convention Center central plant"
+year = 2025
+categories = ["hospitality", "central-plant"]
+parts = ["approach", "qualifications", "service"]
+summary = "Replace two 550-ton centrifugal chillers and the plant controls at a 280,000 square foot convention center. The event calendar has a five-week gap in January and February; at least one chiller must be available for any booked event. Includes a five-year maintenance plan."
+highlights = ["both chillers replaced inside the five-week winter gap", "one chiller always ready for any booked event"]
+task = ["Pre-event plant check before each major booking"]
+
+[[bid]]
+title = "Ballroom air handler and controls replacement"
+client = "Kestrel Falls Convention Center Authority"
+facility = "Kestrel Falls Convention Center ballroom and prefunction space"
+year = 2024
+categories = ["hospitality", "building-controls"]
+parts = ["approach", "qualifications"]
+summary = "Replace four 30,000 CFM air handlers serving the 42,000 square foot ballroom and prefunction space of a convention center, with demand-controlled ventilation and event-based scheduling tied to the booking calendar. Work is sequenced one unit at a time around booked events."
+highlights = ["ventilation follows the booking calendar instead of running all day", "three of four units available for every event"]
+scope = ["Link air handler schedules to the event booking calendar"]
+equipment = ["Daikin Vision air handling units"]
+
+[[bid]]
+title = "Hotel kitchen exhaust and laundry ventilation"
+client = "Larkmoor Hotel Group"
+facility = "Larkmoor Riverside Hotel kitchen and laundry"
+year = 2021
+categories = ["hospitality", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Replace the main kitchen hood system, 28 linear feet, with exhaust and makeup air fans, and re-duct the laundry dryer exhaust at a 148-room hotel with a full-service restaurant. The kitchen can close for four days; banquet service continues from a temporary kitchen."
+highlights = ["kitchen closed four days, reopened for the weekend banquet", "dryer exhaust rerouted to end lint buildup at the roof"]
+scope = ["Re-duct laundry dryer exhaust with cleanouts at each turn"]
+
+[[bid]]
+title = "Hotel VRF conversion, Larkmoor Riverside"
+client = "Larkmoor Hotel Group"
+facility = "Larkmoor Riverside Hotel, 148 guest rooms"
+year = 2026
+categories = ["hospitality", "vrf-heat-pumps"]
+parts = ["approach", "qualifications"]
+summary = "Convert 148 guest rooms from a failing two-pipe fan coil system to heat-recovery VRF with a ducted unit in each room, 180 tons in total, and tie room units to the hotel's occupancy controls. Floors are taken out of service one at a time over winter."
+highlights = ["guests choose heating or cooling in any season", "one floor out of service at a time through the slow season"]
+scope = ["Abandon two-pipe risers in place and cap at each floor"]
+clarification = ["Guest room ceiling and soffit repair by hotel's contractor"]
+reference = ["Larkmoor Grand Hotel guest room controls retrofit (2022)"]
+
+# ---- Laboratories ----
+
+[[bid]]
+title = "Lab exhaust and air valve retrofit"
+client = "Solvane Biosciences"
+facility = "Research Building 2, 24 laboratories"
+year = 2024
+categories = ["laboratories", "ventilation-iaq"]
+parts = ["approach", "qualifications"]
+summary = "Convert 24 laboratories in a 56,000 square foot research building from constant to variable air volume: 38 fume hoods with sash sensors, 110 air valves, two new high-plume exhaust fans and reduced unoccupied air change rates. Labs are in use; outages are limited to weekends."
+highlights = ["weekend outages only, with hoods back in use Monday morning", "air change rates lowered only after the safety officer approves each lab"]
+scope = ["Furnish and install sash position sensors on existing hoods"]
+
+[[bid]]
+title = "Cleanroom HVAC upgrade"
+client = "Solvane Biosciences"
+facility = "Pilot production suite, 6,400 square feet"
+year = 2025
+categories = ["laboratories", "building-controls"]
+parts = ["approach", "qualifications"]
+summary = "Upgrade HVAC and controls for a 6,400 square foot ISO 7 pilot production suite: replace two air handlers, add fan filter units, and replace the control system with one that supports validated alarms, audit trails and continuous pressure, temperature and humidity monitoring."
+highlights = ["controls documented for the owner's validation package", "suite recertified to ISO 7 before production resumes"]
+scope = ["Provide installation and operational qualification documentation"]
+credential = ["Validated controls delivered for regulated production suites"]
+
+[[bid]]
+title = "QC lab build-out HVAC"
+client = "Northmere Foods"
+facility = "Quality control and microbiology lab, 3,600 square feet"
+year = 2023
+categories = ["laboratories", "industrial"]
+parts = ["approach", "qualifications"]
+summary = "Build out HVAC for a new 3,600 square foot quality control and microbiology lab inside a food processing plant: a dedicated 100 percent outdoor air unit, exhaust for four fume hoods and two biosafety cabinets, and the lab kept negative to the production corridor."
+highlights = ["lab air fully separated from production air", "built inside a running plant behind temporary hard walls"]
+scope = ["Erect temporary hard-wall barriers to the production corridor"]
+equipment = ["Trane Horizon dedicated outdoor air units"]

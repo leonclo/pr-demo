@@ -1,0 +1,22 @@
+# credentials / env (never commit)
+.env
+local.env
+secrets
+*token.json
+client_secret*.json
+.claude
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# frontend
+web/node_modules/
+web/dist/
+app/static/
+
+# local scratch
+/tmp/

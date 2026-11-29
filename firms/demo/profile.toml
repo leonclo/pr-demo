@@ -1,0 +1,175 @@
+# The demo firm: Aldervane Mechanical, a made-up commercial HVAC and building-controls contractor that answers RFPs.
+# Everything about it is invented (see data/). This file is the whole of what the app knows about the firm's shape:
+# what a proposal is about, which reusable items it has, and which parts a proposal can have. firms/README.md
+# explains every key.
+
+[firm]
+name = "Aldervane Mechanical"
+about = "a made-up commercial HVAC contractor"  # for the public demo's pages
+
+# --- what a proposal is about ---------------------------------------------------------------------------------
+[subject]
+label = "Project"
+plural = "Projects"
+title_label = "Project name"
+summary_label = "Scope summary"
+summary_hint = "Paste the scope of work from the RFP"
+
+[[subject.field]]
+key = "facility"
+label = "Facility"
+
+[[subject.field]]
+key = "specified"
+label = "Specified manufacturers"
+hint = "Always included, listed first"
+
+[[subject.field]]
+key = "evaluation"
+label = "Evaluation criteria"
+hint = "How the owner scores bids"
+rows = 2
+prompt = "Evaluation criteria (how the owner scores bids; let them shape the win themes and the qualifications):"
+
+[[subject.field]]
+key = "site_notes"
+label = "Site walk notes"
+rows = 3
+prompt = "Site walk notes (what the estimator saw; use for scope items and for clarifications and exclusions):"
+
+# --- the proposal's header ------------------------------------------------------------------------------------
+[proposal]
+client_label = "Owner"
+
+[[proposal.field]]
+key = "solicitation"
+label = "Solicitation #"
+
+[[proposal.field]]
+key = "due"
+label = "Bid due"
+
+[[proposal.field]]
+key = "contact"
+label = "Owner's contact"
+private = true  # contact details: stored and exported, never sent to Claude, not collected in the public demo
+
+# --- the bullets that open a project's draft -----------------------------------------------------------------
+[highlights]
+label = "Win themes"
+target = 4  # in total, the opener included
+opener = "self-performed by Aldervane's own licensed technicians"
+description = 'win themes after the fixed opener: "#L<n>" picks a past one, or new or adapted text'
+
+# --- item types, in prompt / output / export / screen order ---------------------------------------------------
+# searchable: the firm's catalog has lists of it (data/catalog.toml), indexed for search.
+# mode: catalog_first puts the catalog's items for the project's categories ahead of past proposals' items;
+#       peers ranks both together.
+# target: how many to draft. pool_size: candidates offered from past proposals beyond the catalog's.
+# staples: catalog items filed under many categories that are always offered.
+# near_dupes: "unordered" / "ordered": one of two items made of the same words is enough.
+# pinned_from: a subject field whose comma-separated entries are always included, first.
+
+[[item]]
+key = "scope"
+label = "Scope of work"
+singular = "scope item"
+plural = "scope items"
+description = 'ordered scope items; "#id" or new text'
+searchable = true
+mode = "peers"
+target = 10
+pool_size = 70
+staples = 8
+near_dupes = "unordered"
+
+[[item]]
+key = "equipment"
+label = "Equipment & manufacturers"
+singular = "equipment line"
+plural = "equipment lines"
+description = 'ordered equipment and product lines; "#id" or new text'
+searchable = true
+mode = "peers"
+target = 6
+pool_size = 50
+pinned_from = "specified"
+
+[[item]]
+key = "clarification"
+label = "Clarifications & exclusions"
+singular = "clarification"
+plural = "clarifications and exclusions"
+description = 'ordered clarifications and exclusions; "#id" or new text'
+target = 8
+pool_size = 60
+near_dupes = "unordered"
+
+[[item]]
+key = "reference"
+label = "Reference projects"
+singular = "reference project"
+plural = "reference projects"
+description = 'ordered reference projects; "#id" only: never invent a project'
+searchable = true
+mode = "peers"
+target = 5
+pool_size = 40
+
+[[item]]
+key = "credential"
+label = "Licenses & certifications"
+singular = "credential"
+plural = "licenses and certifications"
+description = 'ordered licenses, certifications and safety records; "#id" only: never invent a credential'
+searchable = true
+mode = "catalog_first"
+target = 6
+pool_size = 30
+staples = 6
+
+[[item]]
+key = "task"
+label = "Maintenance tasks"
+singular = "maintenance task"
+plural = "maintenance tasks"
+description = 'ordered preventive-maintenance tasks; "#id" or new text; empty unless a maintenance plan is requested'
+searchable = true
+mode = "catalog_first"
+target = 8
+pool_size = 40
+staples = 4
+near_dupes = "unordered"
+
+# --- the parts a proposal can have ---------------------------------------------------------------------------
+# sections: the item types a part carries (each item type belongs to exactly one part).
+# priced: the part has run dates and an amount. fixed: lines every part of this kind lists.
+
+[[part]]
+kind = "approach"
+label = "Technical approach"
+sections = ["scope", "equipment", "clarification"]
+priced = true
+fixed_label = "Standard inclusions"
+fixed = ["Permits and inspections", "Crane, rigging and disposal", "Start-up and commissioning",
+         "Owner training and closeout documents", "One-year labor warranty"]
+
+[[part]]
+kind = "qualifications"
+label = "Qualifications"
+sections = ["reference", "credential"]
+
+[[part]]
+kind = "service"
+label = "Maintenance plan"
+sections = ["task"]
+priced = true
+note = "Maintenance plans are quoted per year; the dates are the agreement's term."
+
+[parts]
+label = "Response sections"
+default = ["approach", "qualifications"]
+
+# --- past proposals -------------------------------------------------------------------------------------------
+[history]
+recent_from = 2023  # staples and "used in N proposals" count past proposals from this year on

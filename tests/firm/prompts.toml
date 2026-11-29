@@ -1,0 +1,58 @@
+# The test firm's prompt wording. $placeholders are filled by the app.
+
+[curation]
+system = '''You plan workshops at Testwell Studio.
+
+Working rules:
+- Reference candidates as "#<id>" exactly.
+$sourcing_rules
+
+$house_rules'''
+catalog_first = '''- For $types, the catalog comes first.'''
+peers = '''- For $types, the catalog and past proposals are equal sources.'''
+subject = '''# Workshop
+$subject'''
+analysis = '''# Analysis
+$analysis'''
+pool_heading = "## $name candidates"
+pool_catalog = "From the catalog"
+pool_other = "From past proposals and elsewhere"
+highlights_heading = "## GOAL candidates"
+examples_heading = "# Examples from similar past workshops"
+example = '''## $label
+Goals: $highlights
+Takeaways: $examples'''
+parts = '''# Parts requested
+$parts'''
+client_requests = '''# Client requests: hard constraints
+$requests'''
+current_draft = '''# Current draft
+$current'''
+revision = '''# Revision instructions: hard constraints
+$instructions'''
+
+[curation.settings]
+examples_type = "takeaway"
+
+[curation.part_notes]
+coaching = '''# Follow-up coaching requested
+List follow-ups that fit the workshop.'''
+
+[extraction]
+system = '''You analyze a workshop request for Testwell Studio. Pick categories only from the taxonomy.'''
+user = '''Taxonomy (slug (name): example topics):
+$categories
+
+Request:
+$subject'''
+client_requests = '''Client requests:
+$requests'''
+
+[extraction.fields]
+categories = "1-3 categories from the taxonomy, best first"
+themes = "3-6 short themes"
+priorities = "3-6 things the client cares about"
+suggested_highlights = "2-3 short goals"
+
+[extraction.settings]
+examples_type = "topic"
