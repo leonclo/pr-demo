@@ -20,3 +20,5 @@ app/static/
 
 # local scratch
 /tmp/
+.env.*
+!.env.example

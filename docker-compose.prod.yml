@@ -1,0 +1,57 @@
+name: demo
+
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: proposals
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set it in .env}"
+      POSTGRES_DB: proposals
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U proposals"]
+      interval: 5s
+      retries: 30
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.0
+    restart: unless-stopped
+    volumes:
+      - qdrantdata:/qdrant/storage
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.demo
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: "postgresql+psycopg://proposals:${POSTGRES_PASSWORD}@postgres:5432/proposals"
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - models:/models
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_started}
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on:
+      - app
+
+volumes:
+  pgdata:
+  qdrantdata:
+  models:
+  caddydata:
+  caddyconfig:
