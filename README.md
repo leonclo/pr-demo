@@ -8,6 +8,19 @@ HVAC contractor that answers bid requests: paste the scope of an RFP and get win
 clarifications and exclusions, reference projects and credentials, each item marked with where it comes from. All of
 its data is invented.
 
+## What this demo leaves out
+
+This repo is the public demo of a private tool built for a real firm's proposals. The private version has an ETL
+layer that is not included here, because it encodes that firm's business rules:
+
+- **Scheduled ETL.** Scheduled jobs extract the firm's 700+ past proposals, kept as Excel files, and load them into
+  Postgres.
+- **Deduplication and fuzzy matching.** Along the way, records that refer to the same thing under different
+  spellings are matched to one another, and duplicates are removed.
+
+In this repo, two invented data files (`catalog.toml` and `history.jsonl`) take the place of that pipeline.
+Retrieval was evaluated on 100 held-out proposals from the firm's real data, which is not published here either.
+
 ## How a draft is made
 
 ```mermaid
